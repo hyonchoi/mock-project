@@ -8,26 +8,26 @@ def filter_by(data: List[Dict[str, Any]], field: str, value: Any) -> List[Dict[s
 
 def map_fields(data: List[Dict[str, Any]], field_map: Dict[str, str]) -> List[Dict[str, Any]]:
     """Rename fields according to field_map (old_name -> new_name)."""
-    result = []
-    for record in data:
-        new_record = {}
-        for key, value in record.items():
-            new_key = field_map.get(key, key)
-            new_record[new_key] = value
-        result.append(new_record)
-    return result
+    return [{field_map.get(key, key): value for key, value in record.items()} for record in data]
 
 
 def convert_type(
     data: List[Dict[str, Any]], field: str, target_type: Type[Any]
 ) -> List[Dict[str, Any]]:
-    """Convert the value of a field to target_type in each record."""
+    """Convert the value of a field to target_type in each record.
+
+    Records where the field is missing are kept unchanged.
+    Records where conversion raises an exception are kept unchanged.
+    """
     result = []
     for record in data:
-        new_record = dict(record)
-        if field in new_record:
-            new_record[field] = target_type(new_record[field])
-        result.append(new_record)
+        if field not in record:
+            result.append(dict(record))
+            continue
+        try:
+            result.append({**record, field: target_type(record[field])})
+        except Exception:
+            result.append(dict(record))
     return result
 
 
