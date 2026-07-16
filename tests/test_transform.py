@@ -1,4 +1,4 @@
-from src.transform import filter_by, map_fields
+from src.transform import filter_by, map_fields, convert_type
 
 
 def test_filter_by_exact_match():
@@ -42,3 +42,15 @@ def test_map_fields_empty_map():
     data = [{"a": 1}]
     result = map_fields(data, {})
     assert result == [{"a": 1}]
+
+
+def test_convert_type_string_to_int():
+    data = [{"value": "42"}, {"value": "7"}]
+    result = convert_type(data, "value", int)
+    assert result == [{"value": 42}, {"value": 7}]
+
+
+def test_convert_type_missing_field():
+    data = [{"other": "42"}]
+    result = convert_type(data, "value", int)
+    assert result == [{"other": "42"}]
