@@ -1,4 +1,4 @@
-from src.transform import filter_by
+from src.transform import filter_by, map_fields
 
 
 def test_filter_by_exact_match():
@@ -23,3 +23,22 @@ def test_filter_by_no_match():
 def test_filter_by_empty():
     result = filter_by([], "age", 30)
     assert result == []
+
+
+def test_map_fields_rename():
+    data = [{"name": "alice", "age": 30}]
+    field_map = {"name": "full_name", "age": "years"}
+    result = map_fields(data, field_map)
+    assert result == [{"full_name": "alice", "years": 30}]
+
+
+def test_map_fields_partial():
+    data = [{"a": 1, "b": 2}]
+    result = map_fields(data, {"a": "x"})
+    assert result == [{"x": 1, "b": 2}]
+
+
+def test_map_fields_empty_map():
+    data = [{"a": 1}]
+    result = map_fields(data, {})
+    assert result == [{"a": 1}]
