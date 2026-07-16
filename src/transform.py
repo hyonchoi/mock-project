@@ -1,4 +1,4 @@
-from typing import Any, Dict, List, Type
+from typing import Any, Callable, Dict, List, Type
 
 
 def filter_by(data: List[Dict[str, Any]], field: str, value: Any) -> List[Dict[str, Any]]:
@@ -28,4 +28,32 @@ def convert_type(
         if field in new_record:
             new_record[field] = target_type(new_record[field])
         result.append(new_record)
+    return result
+
+
+def make_filter(field: str, value: Any) -> Callable[[List[Dict[str, Any]]], List[Dict[str, Any]]]:
+    """Create a filter transformation function."""
+    return lambda data: filter_by(data, field, value)
+
+
+def make_map(field_map: Dict[str, str]) -> Callable[[List[Dict[str, Any]]], List[Dict[str, Any]]]:
+    """Create a field mapping transformation function."""
+    return lambda data: map_fields(data, field_map)
+
+
+def make_convert(
+    field: str, target_type: Type[Any]
+) -> Callable[[List[Dict[str, Any]]], List[Dict[str, Any]]]:
+    """Create a type conversion transformation function."""
+    return lambda data: convert_type(data, field, target_type)
+
+
+def pipeline(
+    data: List[Dict[str, Any]],
+    *transforms: Callable[[List[Dict[str, Any]]], List[Dict[str, Any]]]
+) -> List[Dict[str, Any]]:
+    """Apply a sequence of transformations to data."""
+    result = data
+    for transform in transforms:
+        result = transform(result)
     return result

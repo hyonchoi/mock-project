@@ -1,4 +1,4 @@
-from src.transform import filter_by, map_fields, convert_type
+from src.transform import filter_by, map_fields, convert_type, pipeline, make_filter, make_map, make_convert
 
 
 def test_filter_by_exact_match():
@@ -54,3 +54,27 @@ def test_convert_type_missing_field():
     data = [{"other": "42"}]
     result = convert_type(data, "value", int)
     assert result == [{"other": "42"}]
+
+
+def test_pipeline_composes_transforms():
+    data = [
+        {"name": "alice", "age": "30"},
+        {"name": "bob", "age": "25"},
+        {"name": "charlie", "age": "30"},
+    ]
+    transforms = [
+        make_convert("age", int),
+        make_filter("age", 30),
+        make_map({"name": "full_name"}),
+    ]
+    result = pipeline(data, *transforms)
+    assert result == [
+        {"full_name": "alice", "age": 30},
+        {"full_name": "charlie", "age": 30},
+    ]
+
+
+def test_pipeline_empty():
+    data = [{"a": 1}]
+    result = pipeline(data)
+    assert result is data
