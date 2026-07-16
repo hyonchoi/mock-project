@@ -1,0 +1,23 @@
+{
+  "total_phases": 2,
+  "passed_phases": 0,
+  "failed_phases": 1,
+  "phases": [
+    {
+      "phase_key": "phase_2_autoplan",
+      "status": "started",
+      "duration_ms": 0,
+      "error_message": null,
+      "start_timestamp": "2026-07-16T20:36:21Z",
+      "todo_id": "TODO-1"
+    },
+    {
+      "phase_key": "phase_3_writing_plan",
+      "status": "timeout",
+      "duration_ms": 0,
+      "error_message": "phase timeout exceeded",
+      "start_timestamp": "2026-07-16T20:36:21Z",
+      "todo_id": "TODO-1"
+    }
+  ]
+}

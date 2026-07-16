@@ -1,0 +1,4 @@
+{"event_type": "run_started", "kanban_mode": "hermes", "tick_id": "01KXPA8GWZBRXAX76D3K215XTP", "timestamp": "2026-07-16T20:35:32Z"}
+{"event_type": "phase_started", "phase_key": "phase_2_autoplan", "run_start_time": "2026-07-16T20:36:21Z", "timestamp": "2026-07-16T20:36:21Z", "todo_id": "TODO-1"}
+{"event_type": "phase_started", "phase_key": "phase_3_writing_plan", "timestamp": "2026-07-16T20:36:21Z", "todo_id": "TODO-1"}
+{"event_type": "phase_timed_out", "phase_key": "phase_3_writing_plan", "timestamp": "2026-07-16T20:40:32Z"}
