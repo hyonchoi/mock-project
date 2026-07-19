@@ -1,6 +1,6 @@
 from __future__ import annotations
 from dataclasses import dataclass, field
-from typing import Any, Callable
+from typing import Callable
 
 @dataclass
 class Rule:
@@ -27,7 +27,7 @@ class Pipeline:
         return self
 
     def __call__(self, data: dict) -> dict:
-        result = data
+        result = dict(data)  # avoid mutating the caller's dict
         for step in self.steps:
             result = step.fn(result)
         return result
