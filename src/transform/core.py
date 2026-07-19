@@ -1,5 +1,4 @@
 from __future__ import annotations
-from typing import Any
 
 from .types import Rule, TransformStep, Pipeline
 
@@ -15,9 +14,10 @@ def _apply_filter(data: dict, rule: Rule) -> dict:
         return data
     val = data.get(rule.field)
     if val is None:
-        return data  # skip missing fields
-    # Simple condition matching
-    if val == rule.condition:
+        return data  # missing field → pass through (no filter applied)
+    # Handle type coercion: condition is always str from make_filter,
+    # but val may be int/float/bool — compare both directions.
+    if val == rule.condition or str(val) == rule.condition:
         return data
     return {}  # filtered out
 
@@ -63,7 +63,7 @@ def transform(data: dict, rules: list[Rule]) -> dict:
         if fn is None:
             raise ValueError(f"Unknown rule kind: {rule.kind}")
         result = fn(result, rule)
-        if not result:
+        if not result:  # filter removed the record
             break
     return result
 
